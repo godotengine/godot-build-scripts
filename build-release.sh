@@ -224,19 +224,13 @@ if [ "${build_classical}" == "1" ]; then
 
   ## Windows (Classical) ##
 
-  declare -A win_arch=(
-    ["x86_64"]="win64"
-    ["x86_32"]="win32"
-    ["arm64"]="windows_arm64"
-  )
-
   for arch in x86_64 x86_32 arm64; do
     [ "${arch}" == "arm64" ] && llvm=".llvm" || llvm=""
 
     # Editor
 
-    binname="${godot_basename}_${win_arch[${arch}]}.exe"
-    wrpname="${godot_basename}_${win_arch[${arch}]}_console.exe"
+    binname="${godot_basename}_windows_${arch}.exe"
+    wrpname="${godot_basename}_windows_${arch}_console.exe"
     cp out/windows/${arch}/tools/godot.windows.editor.${arch}${llvm}.exe ${binname}
     cp out/windows/${arch}/tools/godot.windows.editor.${arch}${llvm}.console.exe ${wrpname}
     package_debugsymbols "${dsymdir}/${binname}.debugsymbols.zip" out/windows/${arch}/tools/godot.windows.editor.${arch}${llvm}.exe.debugsymbols ${binname}
@@ -489,19 +483,13 @@ if [ "${build_mono}" == "1" ]; then
 
   ## Windows (Mono) ##
 
-  declare -A win_arch=(
-    ["x86_64"]="win64"
-    ["x86_32"]="win32"
-    ["arm64"]="windows_arm64"
-  )
-
   for arch in x86_64 x86_32 arm64; do
     [ "${arch}" == "arm64" ] && llvm=".llvm" || llvm=""
 
     # Editor
 
-    binname="${godot_basename}_mono_${win_arch[${arch}]}"
-    wrpname="${godot_basename}_mono_${win_arch[${arch}]}_console"
+    binname="${godot_basename}_mono_windows_${arch}"
+    wrpname="${godot_basename}_mono_windows_${arch}_console"
     mkdir -p ${binname}
     cp out/windows/${arch}/tools-mono/godot.windows.editor.${arch}${llvm}.mono.exe ${binname}/${binname}.exe
     cp out/windows/${arch}/tools-mono/godot.windows.editor.${arch}${llvm}.mono.console.exe ${binname}/${wrpname}.exe
@@ -679,17 +667,10 @@ if [ "${build_dotnet}" == "1" ]; then
 
   ## Windows (.NET) ##
 
-  declare -A win_arch_map=(
-    ["x86_64"]="win64"
-    ["x86_32"]="win32"
-    ["arm64"]="windows_arm64"
-  )
-
   for arch in x86_64 x86_32 arm64; do
     # Editor
-    winarch=${win_arch_map[${arch}]}
-    binname="${godot_basename}_dotnet_${winarch}.exe"
-    wrpname="${godot_basename}_dotnet_${winarch}_console.exe"
+    binname="${godot_basename}_dotnet_windows_${arch}.exe"
+    wrpname="${godot_basename}_dotnet_windows_${arch}_console.exe"
     [ "${arch}" == "arm64" ] && llvm=".llvm" || llvm=""
     cp out/windows/${arch}/tools-dotnet/godot.windows.editor.${arch}${llvm}.dotnet.exe ${binname}
     sign_windows ${binname}
