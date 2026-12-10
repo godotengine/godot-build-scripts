@@ -180,7 +180,7 @@ if [ "${status}" == "stable" -a "${skip_stable}" == "0" ]; then
     rm -rf buildroot-*/*
     unzip ${reldir}/${namever}_win64.exe.zip -d buildroot-win64/
     unzip ${reldir}/${namever}_win32.exe.zip -d buildroot-win32/
-    unzip ${reldir}/${namever}_macos.universal.zip -d buildroot-macos/
+    unzip ${reldir}/${namever}_macos.arm64.zip -d buildroot-macos/
     ./upload.sh -v ${godot_version}
     popd
 
@@ -190,7 +190,8 @@ if [ "${status}" == "stable" -a "${skip_stable}" == "0" ]; then
     ${UPLOAD_ITCH_BUTLER} push ${reldir}/${namever}_linux.x86_32.zip godotengine/godot:linux-32-stable --userversion ${godot_version}
     ${UPLOAD_ITCH_BUTLER} push ${reldir}/${namever}_win64.exe.zip godotengine/godot:windows-64-stable --userversion ${godot_version}
     ${UPLOAD_ITCH_BUTLER} push ${reldir}/${namever}_win32.exe.zip godotengine/godot:windows-32-stable --userversion ${godot_version}
-    ${UPLOAD_ITCH_BUTLER} push ${reldir}/${namever}_macos.universal.zip godotengine/godot:osx-64-stable --userversion ${godot_version}
+    ${UPLOAD_ITCH_BUTLER} push ${reldir}/${namever}_macos.arm64.zip godotengine/godot:osx-64-stable --userversion ${godot_version}
+    ${UPLOAD_ITCH_BUTLER} push ${reldir}/${namever}_macos.x86_64.zip godotengine/godot:osx-intel-stable --userversion ${godot_version}
   fi
 
   echo "All stable release upload steps done."
