@@ -324,28 +324,12 @@ if [ "${build_classical}" == "1" ]; then
   fi
 
   if [ -d out/macos/steam ]; then
-    binname="${godot_basename}_macos.x86_64"
+    binname="${godot_basename}_macos.universal"
     rm -rf Godot.app
     cp -r git/misc/dist/macos_tools.app Godot.app
     mkdir -p Godot.app/Contents/{Frameworks,MacOS}
-    rm Godot.app/Contents/Info.plist Godot.app/Contents/Info_arm64.plist
-    mv Godot.app/Contents/Info_x86_64.plist Godot.app/Contents/Info.plist
-    cp out/macos/steam/godot.macos.editor.x86_64 Godot.app/Contents/MacOS/Godot
-    cp deps/steam/libsteam_api.dylib Godot.app/Contents/Frameworks/libsteam_api.dylib
-    chmod +x Godot.app/Contents/MacOS/Godot
-    sign_macos Godot.app
-    zip -q -9 -r "${binname}_steam.zip" Godot.app
-    rm -rf Godot.app
-    unzip ${binname}_steam.zip -d ${steamdir}/
-    rm -f ${binname}_steam.zip
-
-    binname="${godot_basename}_macos.arm64"
-    rm -rf Godot.app
-    cp -r git/misc/dist/macos_tools.app Godot.app
-    mkdir -p Godot.app/Contents/{Frameworks,MacOS}
-    rm Godot.app/Contents/Info.plist Godot.app/Contents/Info_x86_64.plist
-    mv Godot.app/Contents/Info_arm64.plist Godot.app/Contents/Info.plist
-    cp out/macos/steam/godot.macos.editor.arm64 Godot.app/Contents/MacOS/Godot
+    rm Godot.app/Contents/Info_x86_64.plist Godot.app/Contents/Info_arm64.plist
+    llvm-lipo -create out/macos/steam/godot.macos.editor.x86_64 out/macos/steam/godot.macos.editor.arm64 -output Godot.app/Contents/MacOS/Godot
     cp deps/steam/libsteam_api.dylib Godot.app/Contents/Frameworks/libsteam_api.dylib
     chmod +x Godot.app/Contents/MacOS/Godot
     sign_macos Godot.app
