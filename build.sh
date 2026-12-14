@@ -276,7 +276,7 @@ fi
 
 # Steam SDK library for official Steam editor release.
 if [ ! -d "deps/steam" ]; then
-  base_url=https://github.com/rlabrecque/SteamworksSDK/raw/494c2d680b9e47bbc369496b57568f44ef2f6796/redistributable_bin
+  base_url=https://github.com/rlabrecque/SteamworksSDK/tree/main/redistributable_bin
   mkdir -p deps/steam
   pushd deps/steam
   curl -LO ${base_url}/steam_api.dll
